@@ -31,6 +31,23 @@ class DatabaseHashMismatch(RuntimeError):
     pass
 
 
+class ElementNotInDatabase(ValueError):
+    """PHREEQC silently drops elements that a database does not define; we refuse instead."""
+
+
+def activity_model(database: str) -> str:
+    """Activity model a database uses, read from the database file's own keyword blocks."""
+    text = builtin_db_path(database).read_text(encoding="utf-8", errors="replace")
+    keywords = {line.split()[0] for line in text.splitlines() if line[:1].isalpha()}
+    if "PITZER" in keywords:
+        return "Pitzer"
+    if "SIT" in keywords:
+        return "SIT"
+    if "LLNL_AQUEOUS_MODEL_PARAMETERS" in keywords:
+        return "B-dot"
+    return "Davies / WATEQ Debye-Hückel"
+
+
 class PhreeqcEngine:
     name = "phreeqc"
 
@@ -51,6 +68,45 @@ class PhreeqcEngine:
                 f"{database} changed: expected {lock[database]['sha256'][:12]}, found {actual[:12]}"
             )
         return actual
+
+    def run_text(self, phreeqc_input: str, database: str | None = None) -> str:
+        """Run PHREEQC input and return the full text output."""
+        from phreeqc import Phreeqc
+
+        database = database or self.database
+        self.verify_database(database)
+        p = Phreeqc()
+        if p.LoadDatabase(str(builtin_db_path(database))) != 0:
+            raise RuntimeError(p.GetErrorString())
+        p.SetOutputStringOn(True)
+        if p.RunString(phreeqc_input) != 0:
+            raise RuntimeError(p.GetErrorString())
+        return p.GetOutputString()
+
+    def speciate(self, totals: dict[str, float], pH: float, temp_C: float = 25.0, pe: float | None = None,
+                 charge_balance: str | None = "S(6)", database: str | None = None,
+                 extra_lines: str = ""):
+        """Equilibrium speciation of one solution.
+
+        totals: element (PHREEQC master names, e.g. 'Zn', 'Fe(2)', 'S(6)') -> mol/kgw
+        pe: fixed pe; None keeps PHREEQC's default
+        charge_balance: element adjusted to charge balance (None = no adjustment)
+        Returns core.engines.phreeqc_output.Speciation.
+        """
+        from core.engines.phreeqc_output import parse
+
+        lines = ["SOLUTION 1", f"    temp {temp_C}", f"    pH {pH}", "    units mol/kgw"]
+        if pe is not None:
+            lines.append(f"    pe {pe}")
+        for el, c in totals.items():
+            lines.append(f"    {el} {c:.10g}" + (" charge" if el == charge_balance else ""))
+        lines += [extra_lines, "END"]
+        result = parse(self.run_text("\n".join(lines), database))
+        missing = [el for el, c in totals.items()
+                   if c > 0 and result.element_total(el.split("(")[0]) == 0]
+        if missing:
+            raise ElementNotInDatabase(f"{database or self.database} does not define: {', '.join(missing)}")
+        return result
 
     def run(self, phreeqc_input: str, database: str | None = None) -> dict[str, list]:
         """Run PHREEQC input and return SELECTED_OUTPUT as a column dict."""
