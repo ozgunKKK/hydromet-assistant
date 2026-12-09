@@ -110,3 +110,10 @@ def test_cross_engine_cu2_cu_boundary_matches_pymatgen():
     eh_pymatgen = boundary_potential(res, 2.0, -0.5, 1.0)
     assert stable_name(res, 2.0, eh_pymatgen + 0.01) == "Cu+2(aq)"
     assert eh_phreeqc == pytest.approx(eh_pymatgen, abs=0.002)   # 2 mV
+
+
+def test_default_database_is_thermoddem_and_unflagged():
+    from core.speciation import DEFAULT_DATABASE, DB_LABELS, speciate_default
+    assert DEFAULT_DATABASE == "PHREEQC_ThermoddemV1.10_15Dec2020.dat"
+    assert speciate_default(EXAMPLE_TOTALS, EXAMPLE_PH).element_total("Co") == pytest.approx(0.02, rel=1e-3)
+    assert not any(f.startswith(DB_LABELS[DEFAULT_DATABASE]) for f in compare().flags)

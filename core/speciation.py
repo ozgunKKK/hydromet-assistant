@@ -12,6 +12,9 @@ from core.engines.phreeqc_engine import ElementNotInDatabase, PhreeqcEngine, act
 from core.engines.phreeqc_output import Speciation
 
 THERMODDEM = "PHREEQC_ThermoddemV1.10_15Dec2020.dat"
+# Default for sulfate speciation, chosen by the user on 2026-12-09: the only database without a flagged
+# defect for the example leach liquor, with per-entry references (docs/step4_speciation.md).
+DEFAULT_DATABASE = THERMODDEM
 COMPARE_DATABASES = ("llnl.dat", "minteq.v4.dat", "sit.dat", THERMODDEM)
 DB_LABELS = {"llnl.dat": "llnl", "minteq.v4.dat": "minteq.v4", "sit.dat": "sit", THERMODDEM: "Thermoddem",
              "phreeqc.dat": "phreeqc", "wateq4f.dat": "wateq4f", "pitzer.dat": "pitzer"}
@@ -121,6 +124,11 @@ def data_quality_flags(cmp: Comparison, metals: list[str]) -> list[str]:
         if r.error:
             flags.append(f"{r.label}: not usable for this solution ({r.error}).")
     return flags
+
+
+def speciate_default(totals: dict[str, float], pH: float, temp_C: float = 25.0, **kw) -> Speciation:
+    """Speciation with the project's default database (Thermoddem)."""
+    return PhreeqcEngine(DEFAULT_DATABASE).speciate(totals, pH, temp_C=temp_C, **kw)
 
 
 def sweep_free_fraction(metal: str, zn_values, database: str, pH: float = EXAMPLE_PH,
