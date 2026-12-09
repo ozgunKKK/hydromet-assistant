@@ -1,0 +1,9 @@
+# Versions tested in step 0 (2026-12-09)
+pymatgen==2026.10.24
+phreeqc==1.1.1
+streamlit==1.68.0
+pint==0.26.2
+PyYAML==6.0.4
+scipy==1.18.1
+numpy==2.5.5
+pytest==9.2.0

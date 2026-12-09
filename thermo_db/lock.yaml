@@ -1,0 +1,19 @@
+note: Locked digests of PHREEQC database files shipped with the `phreeqc` pip package.
+package: phreeqc
+package_version: 1.1.1
+locked_on: '2026-12-09'
+databases:
+  phreeqc.dat:
+    sha256: 59373961d648dfbf68a40744060c1d64f57ecbec98f4f5fb89f3a1b4213ccd10
+  llnl.dat:
+    sha256: dbc108236b91b7618b5362e64c3968123bb7d969270cbc7129673b887397e78a
+  minteq.v4.dat:
+    sha256: a93914e63b0c616f8506cc92739188e50c5b9a15c33b111979652f308457f4ac
+  pitzer.dat:
+    sha256: 06ab2debc0cdb333598118df953165499c2f762a79de5f2df55dec6b78b02589
+  sit.dat:
+    sha256: d7cbc6d459fd144b617efcf4d4f18ae68c53acd4ae873df16a305b74efac4155
+  wateq4f.dat:
+    sha256: 7816c92eadd28f7e4703efa467a038a197748cd38f410d81aa7909fde1c8912f
+  PHREEQC_ThermoddemV1.10_15Dec2020.dat:
+    sha256: cfb1dbe03bc2744e622ee9544be628d051beda4f0de8a218afeddd62ad781aee
