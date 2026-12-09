@@ -7,6 +7,9 @@
 #   derive: {db, phase}                   ΔG°f of the solid from that database's log K and the
 #                                         ΔG°f of the other species in this file (mixes compilations: flagged)
 #   sum: {species: coefficient}           ΔG°f as a sum of other species (hydration identity)
+#   reaction: {db, text, target}          ΔG°f of `target` from one reaction line of a database and the
+#                                         ΔG°f of the other species in this file (e- counts as 0)
+#   manual: true                          value entered by hand in core/data/seed/manual/thermo_props.csv
 #   missing: "reason"                     no open source found yet -> UNVERIFIED, value empty
 id: zn_cementation_cake
 title: Zn purification cementation cake
@@ -42,7 +45,7 @@ species:
   - {id: "CoO(cr)", formula: CoO, phase: s, charge: 0, obigt: {file: inorganic_cr, name: cobalt monoxide, state: cr}}
   - {id: "Co3O4(cr)", formula: Co3O4, phase: s, charge: 0, mineral_name: guite, obigt: {file: inorganic_cr, name: guite, state: cr}}
   - {id: "Co(OH)2(cr)", formula: Co(OH)2, phase: s, charge: 0, obigt: {file: inorganic_cr, name: "Co(OH)2", state: cr}}
-  - {id: "CoOOH(cr)", formula: CoOOH, phase: s, charge: 0, mineral_name: heterogenite, missing: "Not in OBIGT, Thermoddem, llnl.dat or minteq.v4.dat; literature search pending"}
+  - {id: "CoOOH(cr)", formula: CoOOH, phase: s, charge: 0, mineral_name: heterogenite, manual: true}
   # --- Ni
   - {id: "Ni(cr)", formula: Ni, phase: s, charge: 0, element: true}
   - {id: "Ni+2(aq)", formula: Ni+2, phase: aq, charge: 2, obigt: {file: inorganic_aq, name: "Ni+2", state: aq}}
@@ -52,7 +55,7 @@ species:
   - {id: "NiO2-2(aq)", formula: NiO2-2, phase: aq, charge: -2, obigt: {file: inorganic_aq, name: "NiO2-2", state: aq}}
   - {id: "NiO(bunsenite)", formula: NiO, phase: s, charge: 0, mineral_name: bunsenite, obigt: {file: inorganic_cr, name: bunsenite, state: cr}}
   - {id: "Ni(OH)2(cr)", formula: Ni(OH)2, phase: s, charge: 0, mineral_name: theophrastite, derive: {db: PHREEQC_ThermoddemV1.10_15Dec2020.dat, phase: Ni(OH)2}}
-  - {id: "NiOOH(cr)", formula: NiOOH, phase: s, charge: 0, missing: "Not in OBIGT, Thermoddem, llnl.dat or minteq.v4.dat; literature search pending"}
+  - {id: "NiOOH(cr)", formula: NiOOH, phase: s, charge: 0, manual: true}
   # --- Cu
   - {id: "Cu(cr)", formula: Cu, phase: s, charge: 0, element: true}
   - {id: "Cu+(aq)", formula: Cu+, phase: aq, charge: 1, obigt: {file: inorganic_aq, name: "Cu+", state: aq}}
@@ -115,5 +118,5 @@ species:
   - {id: "Sb(OH)3(aq)", formula: Sb(OH)3, phase: aq, charge: 0, sum: {"HSbO2(aq)": 1, "H2O(l)": 1}}
   - {id: "Sb2O3(senarmontite)", formula: Sb2O3, phase: s, charge: 0, mineral_name: senarmontite, derive: {db: PHREEQC_ThermoddemV1.10_15Dec2020.dat, phase: Senarmontite}}
   - {id: "Sb2O3(valentinite)", formula: Sb2O3, phase: s, charge: 0, mineral_name: valentinite, derive: {db: PHREEQC_ThermoddemV1.10_15Dec2020.dat, phase: Valentinite}}
-  - {id: "Sb(OH)6-(aq)", formula: Sb(OH)6-, phase: aq, charge: -1, missing: "Sb(V): only in minteq.v4.dat via a redox couple; not yet converted"}
-  - {id: "Sb2O5(cr)", formula: Sb2O5, phase: s, charge: 0, missing: "Sb(V): only in minteq.v4.dat / llnl.dat; not yet converted"}
+  - {id: "Sb(OH)6-(aq)", formula: Sb(OH)6-, phase: aq, charge: -1, reaction: {db: minteq.v4.dat, text: "Sb(OH)6- + 2 e- + 3 H+ = Sb(OH)3 + 3 H2O", target: "Sb(OH)6-"}}
+  - {id: "Sb2O5(cr)", formula: Sb2O5, phase: s, charge: 0, reaction: {db: minteq.v4.dat, text: "Sb2O5 + 7 H2O = 2 Sb(OH)6- + 2 H+", target: Sb2O5}}

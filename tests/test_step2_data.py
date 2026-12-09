@@ -79,3 +79,15 @@ def test_thermoddem_derivations_close_to_obigt(con):
     # Mixed-compilation derivation must stay within 1 log unit (≈5.7 kJ/mol at 25 °C) of a direct value.
     for chk in c.thermoddem_vs_obigt(con):
         assert abs(chk.diff) < 5.7, chk
+
+
+def test_literature_validation_cases(con):
+    checks = c.validation_case_checks(con)
+    assert {k.name.split(" vs ")[1] for k, _ in checks} >= {"PK1995_Fe2", "PK1995_Fe3", "HUANG2017_Ni2_Beverskog"}
+    for chk, tol in checks:
+        assert abs(chk.diff) <= tol, chk
+
+
+def test_sb_v_and_oxyhydroxides_present(con):
+    for sid in ("Sb(OH)6-(aq)", "Sb2O5(cr)", "CoOOH(cr)", "NiOOH(cr)"):
+        assert db.get_thermo(con, sid).value is not None

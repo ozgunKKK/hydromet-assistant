@@ -19,7 +19,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from core import units as u  # noqa: E402
-from core.data.phreeqc_dat import PHASE_KEY, get_phase  # noqa: E402
+from core.data.phreeqc_dat import PHASE_KEY, find_reaction, get_phase  # noqa: E402
 
 SEED = ROOT / "core" / "data" / "seed"
 OBIGT = ROOT / "thermo_db" / "obigt"
@@ -47,7 +47,7 @@ def ref_text(refs: dict, key: str) -> str:
 
 
 def phreeqc_name_to_id(name: str) -> str:
-    return {"H+": "H+(aq)", "H2O": "H2O(l)"}.get(name, f"{name}(aq)")
+    return {"H+": "H+(aq)", "H2O": "H2O(l)", "e-": "e-"}.get(name, f"{name}(aq)")
 
 
 def main(case_file: Path) -> None:
@@ -61,7 +61,7 @@ def main(case_file: Path) -> None:
         return float(r["value"]), r["unit"]
 
     species_rows, props = [], list(manual)
-    dGf_J: dict[str, float] = {}   # J/mol, for derivations
+    dGf_J: dict[str, float] = {"e-": 0.0}   # J/mol, for derivations (electron convention)
 
     def add(sid, value, unit, source, location, status, note):
         props.append(dict(species_id=sid, property="dGf", value=repr(value), unit=unit, T_K=T0,
@@ -88,6 +88,9 @@ def main(case_file: Path) -> None:
             add(sid, g / 1000, "kJ/mol", "CODATA1984",
                 "computed: ΔfG = ΔfH − T(S°H2O − S°H2 − ½S°O2) from the CODATA rows of this table",
                 "SOURCED", "Derived in scripts/build_seed.py from four CODATA values (NIST WebBook)")
+        elif sp.get("manual"):
+            r = next(r for r in manual if r["species_id"] == sid and r["property"] == "dGf")
+            dGf_J[sid] = u.to_J_per_mol(float(r["value"]), r["unit"])
         elif "obigt" in sp:
             o = sp["obigt"]
             r = obigt[(o["file"], o["name"], o["state"])]
@@ -121,6 +124,17 @@ def main(case_file: Path) -> None:
                 "DB_INHERITED",
                 f"Derived from the database log K (refs: {ph.references}) and the ΔG°f of "
                 f"{', '.join(others)} from this table. Mixes compilations: check consistency.")
+        elif "reaction" in sp:
+            d = sp["reaction"]
+            rx = find_reaction(d["db"], d["text"])
+            nu_t = rx.stoich[d["target"]]
+            others = {phreeqc_name_to_id(k): v for k, v in rx.stoich.items() if k != d["target"]}
+            # ΔG°r = Σν·ΔG°f = −RT ln10 log K  ->  ΔG°f(target) = (ΔG°r − Σν_others·ΔG°f) / ν_target
+            g = (u.logK_to_dG(rx.log_k, T0) - sum(v * dGf_J[k] for k, v in others.items())) / nu_t
+            dGf_J[sid] = g
+            add(sid, g / 1000, "kJ/mol", "PHREEQC_" + d["db"], f"{rx.reaction}; log_k {rx.log_k}", "DB_INHERITED",
+                f"Derived from the database log K (log K source: {rx.source_note or 'not given in file'}) and the "
+                f"ΔG°f of {', '.join(k for k in others if k != 'e-')} from this table. Mixes compilations: check consistency.")
         elif "missing" in sp:
             props.append(dict(species_id=sid, property="dGf", value="", unit="kJ/mol", T_K=T0, std_state="1 bar",
                               uncertainty="", source_id="", location="", status="UNVERIFIED", verified_by="",

@@ -98,3 +98,20 @@ def thermoddem_vs_obigt(con: sqlite3.Connection,
         out.append(Check(f"ΔG°f {sid}", derived / 1000, _g(con, sid) / 1000, "kJ/mol",
                          f"derived from {db_file} {phase} vs OBIGT"))
     return out
+
+
+def validation_case_checks(con: sqlite3.Connection) -> list[tuple[Check, float]]:
+    """Literature values stored in validation_cases, compared with the table.
+    Returns (check, tolerance) pairs; values and tolerance are in the case's own unit."""
+    import json
+
+    out = []
+    for row in con.execute("SELECT * FROM validation_cases ORDER BY id"):
+        exp = json.loads(row["expected_json"])
+        if exp.get("property") != "dGf":
+            continue
+        ours_J = _g(con, exp["species_id"])
+        ours = u.from_J_per_mol(ours_J, exp["unit"])
+        out.append((Check(f"ΔG°f {exp['species_id']} vs {row['id']}", ours, exp["value"], exp["unit"],
+                          f"{row['source_id']}, {row['location']}"), row["tolerance"]))
+    return out

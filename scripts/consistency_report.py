@@ -25,16 +25,22 @@ for m, ion in c.METAL_PHASES.items():
     L.append(f"| {m}²⁺/{m} | {u.dG_to_E(-u.to_J_per_mol(v.value, v.unit), 2):+.4f} |")
 L += ["", "## Cross-checks", "", "| Check | Ours | Independent | Difference | Unit | Compared with |",
       "| --- | --- | --- | --- | --- | --- |"]
-for k in [c.water_check(con), *c.metal_dissolution_checks(con), *c.thermoddem_vs_obigt(con)]:
+for k in [c.water_check(con), *c.metal_dissolution_checks(con), *c.thermoddem_vs_obigt(con),
+          *(k for k, _ in c.validation_case_checks(con))]:
     L.append(f"| {k.name} | {k.ours:.3f} | {k.independent:.3f} | {k.diff:+.3f} | {k.unit} | {k.independent_source} |")
 L += ["", "Notes:",
       "- llnl.dat and OBIGT share SUPCRT lineage for the metal ions, so that comparison guards against "
       "transcription and unit errors; it is not an independent confirmation.",
       "- Co(OH)₂: Thermoddem's pink (poorly crystalline) phase and OBIGT's Co(OH)₂ (Shvarov & Bastrakov) "
       "are not necessarily the same solid; the difference is expected to reflect that.",
-      "- Fe²⁺/Fe: the value implied by OBIGT (Shock et al. 1997) is more negative than the value usually "
-      "quoted in textbooks (about −0.44 V; Claude's recollection, not yet checked against NBS 1982). "
-      "To be verified before Fe(II)/Fe(0) conclusions are drawn.",
+      "- Fe²⁺: OBIGT (Shock et al. 1997) agrees with Parker & Khodakovskii (1995, J. Phys. Chem. Ref. Data 24, 1699), "
+      "who recommend ΔfG° ≈ −90.5 kJ/mol and explicitly disagree with the NBS 1982 selection (−78.9 kJ/mol). "
+      "NBS 1982 implies E°(Fe²⁺/Fe) ≈ −0.41 V; Parker & Khodakovskii review experimental half-cell values "
+      "between about 0.40 and 0.47 V (magnitude) and select the more negative ΔfG°. Our table follows OBIGT (−0.474 V).",
+      "- CoOOH (Hem et al. 1985) and NiOOH (Beverskog & Puigdomenech 1997, via Huang et al. 2017) are single "
+      "literature values; their ion reference frames are not fully checked against OBIGT except Ni²⁺ (see table).",
+      "- Sb(V): Sb(OH)₆⁻ and Sb₂O₅ derived from minteq.v4.dat log K (Sb(V)/Sb(III) couple from Bard et al. 1985) "
+      "on top of OBIGT Sb(III).",
       ""]
 (ROOT / "docs" / "consistency_step2.md").write_text("\n".join(L), encoding="utf-8")
 print("\n".join(L))

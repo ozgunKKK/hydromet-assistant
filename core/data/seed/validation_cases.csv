@@ -1,0 +1,4 @@
+id,description,expected_json,tolerance,source_id,location
+PK1995_Fe2,"ΔfG° Fe+2(aq), 298.15 K, p°=1 bar (kJ/mol)","{""species_id"": ""Fe+2(aq)"", ""property"": ""dGf"", ""value"": -90.53, ""unit"": ""kJ/mol"", ""uncertainty"": 1.0}",2.0,PK1995,"Sec. 6.1, Table 8 (p. 1719)"
+PK1995_Fe3,"ΔfG° Fe+3(aq), 298.15 K, p°=1 bar (kJ/mol)","{""species_id"": ""Fe+3(aq)"", ""property"": ""dGf"", ""value"": -16.28, ""unit"": ""kJ/mol"", ""uncertainty"": 1.1}",2.2,PK1995,"Sec. 6.1, Table 8 (p. 1719)"
+HUANG2017_Ni2_Beverskog,"µ⁰ Ni+2(aq) in the Beverskog column of HUANG2017 (eV/f.u.): checks that NiOOH(cr) taken from that column shares our Ni2+ reference","{""species_id"": ""Ni+2(aq)"", ""property"": ""dGf"", ""value"": -0.478, ""unit"": ""eV""}",0.01,HUANG2017,"Supporting information, table of standard chemical potentials µ⁰, column Beverskog"

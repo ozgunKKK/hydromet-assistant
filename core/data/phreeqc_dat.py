@@ -94,3 +94,34 @@ def get_phase(db_file: str, name: str) -> Phase:
     if name not in phases:
         raise KeyError(f"{name} not found in PHASES of {db_file}")
     return phases[name]
+
+
+@dataclass(frozen=True)
+class Reaction:
+    reaction: str
+    stoich: dict[str, float]
+    log_k: float
+    source_note: str
+
+
+def find_reaction(db_file: str, reaction_text: str) -> Reaction:
+    """Find a reaction line (SOLUTION_SPECIES or PHASES) whose text equals `reaction_text`
+    (whitespace-insensitive), with its log_k and any 'log K source' comment that follows."""
+    norm = lambda s: re.sub(r"\s+", "", s)  # noqa: E731
+    target = norm(reaction_text)
+    lines = Path(builtin_db_path(db_file)).read_text(encoding="utf-8-sig", errors="replace").splitlines()
+    for i, line in enumerate(lines):
+        if norm(line.split("#", 1)[0]) == target:
+            log_k, src = None, ""
+            for nxt in lines[i + 1:i + 10]:
+                c = nxt.split("#", 1)[0].strip()
+                if log_k is None and c.lower().startswith("log_k"):
+                    log_k = float(c.split()[1])
+                if "log K source" in nxt:
+                    src = nxt.split(":", 1)[1].strip()
+                if c and "=" in c:
+                    break
+            if log_k is None:
+                raise KeyError(f"no log_k after {reaction_text!r} in {db_file}")
+            return Reaction(line.strip(), parse_reaction(line.split("#", 1)[0]), log_k, src)
+    raise KeyError(f"{reaction_text!r} not found in {db_file}")
