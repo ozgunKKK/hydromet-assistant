@@ -1,0 +1,8 @@
+id,kind,citation,edition,year,doi_url,file_hash,note
+NBS1982,book,"Wagman, D.D. et al. The NBS tables of chemical thermodynamic properties. J. Phys. Chem. Ref. Data 11, Suppl. 2",,1982,,,"Primary source for Pourbaix ΔG°f; table/page recorded per row"
+POURBAIX1974,book,"Pourbaix, M. Atlas of Electrochemical Equilibria in Aqueous Solutions. NACE",2nd English ed.,1974,,,"For literature-diagram tests"
+SMITHMARTELL,book,"Smith, R.M.; Martell, A.E. Critical Stability Constants (Plenum)",,,,,"Ksp and complex constants; volume/page per row"
+PHREEQC_phreeqc.dat,software_db,"USGS PHREEQC database phreeqc.dat (phreeqc pip 1.1.1 / IPHREEQC 3.8.6)",,,https://water.usgs.gov/water-resources/software/PHREEQC/,59373961d648dfbf68a40744060c1d64f57ecbec98f4f5fb89f3a1b4213ccd10,
+PHREEQC_llnl.dat,software_db,"USGS PHREEQC database llnl.dat (phreeqc pip 1.1.1 / IPHREEQC 3.8.6)",,,https://water.usgs.gov/water-resources/software/PHREEQC/,dbc108236b91b7618b5362e64c3968123bb7d969270cbc7129673b887397e78a,
+PHREEQC_minteq.v4.dat,software_db,"USGS PHREEQC database minteq.v4.dat (phreeqc pip 1.1.1 / IPHREEQC 3.8.6)",,,https://water.usgs.gov/water-resources/software/PHREEQC/,a93914e63b0c616f8506cc92739188e50c5b9a15c33b111979652f308457f4ac,
+CLAUDE_ESTIMATE,estimate,"Claude's estimate (no source found; basis given in each row's note)",,,,,"Never used in the v1-verified profile"
