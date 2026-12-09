@@ -18,6 +18,7 @@ ELEMENTS = ["Zn", "Co", "Ni", "Cu", "Cd", "Fe", "As", "Sb"]
 
 def render(ctx) -> None:
     import numpy as np
+    import plotly.express as px
     import plotly.graph_objects as go
     import streamlit as st
 
@@ -48,8 +49,10 @@ def render(ctx) -> None:
     fig = go.Figure()
     for i, (name, verts) in enumerate(sorted(domains(res).items())):
         closed = np.vstack([verts, verts[:1]])
+        palette = px.colors.qualitative.Pastel
         fig.add_trace(go.Scatter(x=closed[:, 0], y=closed[:, 1], fill="toself", mode="lines",
-                                 line=dict(color="black", width=1), opacity=0.35, name=name,
+                                 fillcolor=palette[i % len(palette)], line=dict(color="black", width=1),
+                                 name=name,
                                  hoverinfo="name", showlegend=False))
         x, y = logic.label_point(verts)
         fig.add_annotation(x=x, y=y, text=name, showarrow=False, font=dict(size=11))

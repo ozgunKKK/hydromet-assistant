@@ -5,7 +5,11 @@ A locally run Streamlit app. MVP case: Zn purification cementation cake
 
 ## Setup
 
+Python 3.11 or newer.
+
 ```bash
+git clone https://github.com/ozgunKKK/hydromet-assistant.git
+cd hydromet-assistant
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -14,9 +18,11 @@ pip install -r requirements.txt
 ## Run
 
 ```bash
-streamlit run app.py
-python -m pytest                 # all tests
+streamlit run app.py             # opens http://localhost:8501
+python -m pytest                 # all tests (a few minutes)
 ```
+
+Pages so far: Home, Pourbaix diagrams, Speciation (PHREEQC), Fe³⁺/Fe²⁺ redox.
 
 ## Adding a page
 
