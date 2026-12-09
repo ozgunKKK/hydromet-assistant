@@ -1,0 +1,119 @@
+# Case: Zn purification cementation cake, H2SO4 / sulfate leaching, 25 °C (MVP)
+# Each species says where its ΔG°f comes from. scripts/build_seed.py turns this into seed CSVs.
+#   element:  standard-state element, ΔG°f = 0 by definition
+#   convention: H+(aq), ΔG°f = 0 by the hydrogen-ion convention
+#   codata_water: H2O(l), computed from CODATA ΔfH and S° values (see sources)
+#   obigt: {file, name, state}            value copied from OBIGT (CHNOSZ 2.3.0), primary ref recorded
+#   derive: {db, phase}                   ΔG°f of the solid from that database's log K and the
+#                                         ΔG°f of the other species in this file (mixes compilations: flagged)
+#   sum: {species: coefficient}           ΔG°f as a sum of other species (hydration identity)
+#   missing: "reason"                     no open source found yet -> UNVERIFIED, value empty
+id: zn_cementation_cake
+title: Zn purification cementation cake
+elements: [Zn, Co, Ni, Cu, Cd, Fe, As, Sb]
+medium: H2SO4 / sulfate
+species:
+  # --- water system
+  - {id: "H2O(l)", formula: H2O, phase: l, charge: 0, codata_water: true}
+  - {id: "H+(aq)", formula: H+, phase: aq, charge: 1, convention: true}
+  - {id: "OH-(aq)", formula: OH-, phase: aq, charge: -1, obigt: {file: inorganic_aq, name: "OH-", state: aq}}
+  - {id: "O2(g)", formula: O2, phase: g, charge: 0, element: true}
+  - {id: "H2(g)", formula: H2, phase: g, charge: 0, element: true}
+  - {id: "SO4-2(aq)", formula: SO4-2, phase: aq, charge: -2, obigt: {file: inorganic_aq, name: "SO4-2", state: aq}}
+  - {id: "HSO4-(aq)", formula: HSO4-, phase: aq, charge: -1, obigt: {file: inorganic_aq, name: "HSO4-", state: aq}}
+  # --- Zn
+  - {id: "Zn(cr)", formula: Zn, phase: s, charge: 0, element: true}
+  - {id: "Zn+2(aq)", formula: Zn+2, phase: aq, charge: 2, obigt: {file: inorganic_aq, name: "Zn+2", state: aq}}
+  - {id: "ZnOH+(aq)", formula: ZnOH+, phase: aq, charge: 1, obigt: {file: inorganic_aq, name: "ZnOH+", state: aq}}
+  - {id: "ZnO(aq)", formula: ZnO, phase: aq, charge: 0, obigt: {file: inorganic_aq, name: "ZnO", state: aq}}
+  - {id: "HZnO2-(aq)", formula: HZnO2-, phase: aq, charge: -1, obigt: {file: inorganic_aq, name: "HZnO2-", state: aq}}
+  - {id: "ZnO2-2(aq)", formula: ZnO2-2, phase: aq, charge: -2, obigt: {file: inorganic_aq, name: "ZnO2-2", state: aq}}
+  - {id: "ZnO(zincite)", formula: ZnO, phase: s, charge: 0, mineral_name: zincite, obigt: {file: inorganic_cr, name: zincite, state: cr}}
+  - {id: "Zn(OH)2(epsilon)", formula: Zn(OH)2, phase: s, charge: 0, form: epsilon, derive: {db: PHREEQC_ThermoddemV1.10_15Dec2020.dat, phase: Zn(OH)2_e}}
+  # --- Co
+  - {id: "Co(cr)", formula: Co, phase: s, charge: 0, element: true}
+  - {id: "Co+2(aq)", formula: Co+2, phase: aq, charge: 2, obigt: {file: inorganic_aq, name: "Co+2", state: aq}}
+  - {id: "Co+3(aq)", formula: Co+3, phase: aq, charge: 3, obigt: {file: inorganic_aq, name: "Co+3", state: aq}}
+  - {id: "CoOH+(aq)", formula: CoOH+, phase: aq, charge: 1, obigt: {file: inorganic_aq, name: "CoOH+", state: aq}}
+  - {id: "CoO(aq)", formula: CoO, phase: aq, charge: 0, obigt: {file: inorganic_aq, name: "CoO", state: aq}}
+  - {id: "HCoO2-(aq)", formula: HCoO2-, phase: aq, charge: -1, obigt: {file: inorganic_aq, name: "HCoO2-", state: aq}}
+  - {id: "CoO2-2(aq)", formula: CoO2-2, phase: aq, charge: -2, obigt: {file: inorganic_aq, name: "CoO2-2", state: aq}}
+  - {id: "CoOH+2(aq)", formula: CoOH+2, phase: aq, charge: 2, obigt: {file: inorganic_aq, name: "CoOH+2", state: aq}}
+  - {id: "CoO(cr)", formula: CoO, phase: s, charge: 0, obigt: {file: inorganic_cr, name: cobalt monoxide, state: cr}}
+  - {id: "Co3O4(cr)", formula: Co3O4, phase: s, charge: 0, mineral_name: guite, obigt: {file: inorganic_cr, name: guite, state: cr}}
+  - {id: "Co(OH)2(cr)", formula: Co(OH)2, phase: s, charge: 0, obigt: {file: inorganic_cr, name: "Co(OH)2", state: cr}}
+  - {id: "CoOOH(cr)", formula: CoOOH, phase: s, charge: 0, mineral_name: heterogenite, missing: "Not in OBIGT, Thermoddem, llnl.dat or minteq.v4.dat; literature search pending"}
+  # --- Ni
+  - {id: "Ni(cr)", formula: Ni, phase: s, charge: 0, element: true}
+  - {id: "Ni+2(aq)", formula: Ni+2, phase: aq, charge: 2, obigt: {file: inorganic_aq, name: "Ni+2", state: aq}}
+  - {id: "NiOH+(aq)", formula: NiOH+, phase: aq, charge: 1, obigt: {file: inorganic_aq, name: "NiOH+", state: aq}}
+  - {id: "NiO(aq)", formula: NiO, phase: aq, charge: 0, obigt: {file: inorganic_aq, name: "NiO", state: aq}}
+  - {id: "HNiO2-(aq)", formula: HNiO2-, phase: aq, charge: -1, obigt: {file: inorganic_aq, name: "HNiO2-", state: aq}}
+  - {id: "NiO2-2(aq)", formula: NiO2-2, phase: aq, charge: -2, obigt: {file: inorganic_aq, name: "NiO2-2", state: aq}}
+  - {id: "NiO(bunsenite)", formula: NiO, phase: s, charge: 0, mineral_name: bunsenite, obigt: {file: inorganic_cr, name: bunsenite, state: cr}}
+  - {id: "Ni(OH)2(cr)", formula: Ni(OH)2, phase: s, charge: 0, mineral_name: theophrastite, derive: {db: PHREEQC_ThermoddemV1.10_15Dec2020.dat, phase: Ni(OH)2}}
+  - {id: "NiOOH(cr)", formula: NiOOH, phase: s, charge: 0, missing: "Not in OBIGT, Thermoddem, llnl.dat or minteq.v4.dat; literature search pending"}
+  # --- Cu
+  - {id: "Cu(cr)", formula: Cu, phase: s, charge: 0, element: true}
+  - {id: "Cu+(aq)", formula: Cu+, phase: aq, charge: 1, obigt: {file: inorganic_aq, name: "Cu+", state: aq}}
+  - {id: "Cu+2(aq)", formula: Cu+2, phase: aq, charge: 2, obigt: {file: inorganic_aq, name: "Cu+2", state: aq}}
+  - {id: "CuOH+(aq)", formula: CuOH+, phase: aq, charge: 1, obigt: {file: inorganic_aq, name: "CuOH+", state: aq}}
+  - {id: "CuO(aq)", formula: CuO, phase: aq, charge: 0, obigt: {file: inorganic_aq, name: "CuO", state: aq}}
+  - {id: "HCuO2-(aq)", formula: HCuO2-, phase: aq, charge: -1, obigt: {file: inorganic_aq, name: "HCuO2-", state: aq}}
+  - {id: "CuO2-2(aq)", formula: CuO2-2, phase: aq, charge: -2, obigt: {file: inorganic_aq, name: "CuO2-2", state: aq}}
+  - {id: "CuO-(aq)", formula: CuO-, phase: aq, charge: -1, obigt: {file: inorganic_aq, name: "CuO-", state: aq}}
+  - {id: "Cu2O(cuprite)", formula: Cu2O, phase: s, charge: 0, mineral_name: cuprite, obigt: {file: inorganic_cr, name: cuprite, state: cr}}
+  - {id: "CuO(tenorite)", formula: CuO, phase: s, charge: 0, mineral_name: tenorite, obigt: {file: inorganic_cr, name: tenorite, state: cr}}
+  - {id: "Cu(OH)2(cr)", formula: Cu(OH)2, phase: s, charge: 0, derive: {db: PHREEQC_ThermoddemV1.10_15Dec2020.dat, phase: Cu(OH)2}}
+  # --- Cd
+  - {id: "Cd(cr)", formula: Cd, phase: s, charge: 0, element: true}
+  - {id: "Cd+2(aq)", formula: Cd+2, phase: aq, charge: 2, obigt: {file: inorganic_aq, name: "Cd+2", state: aq}}
+  - {id: "CdOH+(aq)", formula: CdOH+, phase: aq, charge: 1, obigt: {file: inorganic_aq, name: "CdOH+", state: aq}}
+  - {id: "CdO(aq)", formula: CdO, phase: aq, charge: 0, obigt: {file: inorganic_aq, name: "CdO", state: aq}}
+  - {id: "HCdO2-(aq)", formula: HCdO2-, phase: aq, charge: -1, obigt: {file: inorganic_aq, name: "HCdO2-", state: aq}}
+  - {id: "CdO2-2(aq)", formula: CdO2-2, phase: aq, charge: -2, obigt: {file: inorganic_aq, name: "CdO2-2", state: aq}}
+  - {id: "CdO(monteponite)", formula: CdO, phase: s, charge: 0, mineral_name: monteponite, obigt: {file: inorganic_cr, name: monteponite, state: cr}}
+  - {id: "Cd(OH)2(cr)", formula: Cd(OH)2, phase: s, charge: 0, obigt: {file: inorganic_cr, name: "Cd(OH)2", state: cr}}
+  # --- Fe
+  - {id: "Fe(cr)", formula: Fe, phase: s, charge: 0, element: true}
+  - {id: "Fe+2(aq)", formula: Fe+2, phase: aq, charge: 2, obigt: {file: inorganic_aq, name: "Fe+2", state: aq}}
+  - {id: "Fe+3(aq)", formula: Fe+3, phase: aq, charge: 3, obigt: {file: inorganic_aq, name: "Fe+3", state: aq}}
+  - {id: "FeOH+(aq)", formula: FeOH+, phase: aq, charge: 1, obigt: {file: inorganic_aq, name: "FeOH+", state: aq}}
+  - {id: "FeO(aq)", formula: FeO, phase: aq, charge: 0, obigt: {file: inorganic_aq, name: "FeO", state: aq}}
+  - {id: "HFeO2-(aq)", formula: HFeO2-, phase: aq, charge: -1, obigt: {file: inorganic_aq, name: "HFeO2-", state: aq}}
+  - {id: "FeOH+2(aq)", formula: FeOH+2, phase: aq, charge: 2, obigt: {file: inorganic_aq, name: "FeOH+2", state: aq}}
+  - {id: "FeO+(aq)", formula: FeO+, phase: aq, charge: 1, obigt: {file: inorganic_aq, name: "FeO+", state: aq}}
+  - {id: "HFeO2(aq)", formula: HFeO2, phase: aq, charge: 0, obigt: {file: inorganic_aq, name: "HFeO2", state: aq}}
+  - {id: "FeO2-(aq)", formula: FeO2-, phase: aq, charge: -1, obigt: {file: inorganic_aq, name: "FeO2-", state: aq}}
+  - {id: "FeSO4(aq)", formula: FeSO4, phase: aq, charge: 0, obigt: {file: inorganic_aq, name: "FeSO4", state: aq}}
+  - {id: "Fe(OH)2(cr)", formula: Fe(OH)2, phase: s, charge: 0, obigt: {file: inorganic_cr, name: ferrous hydroxide, state: cr}}
+  - {id: "FeOOH(goethite)", formula: FeOOH, phase: s, charge: 0, mineral_name: goethite, form: crystalline, obigt: {file: inorganic_cr, name: goethite, state: cr}}
+  - {id: "FeOOH(lepidocrocite)", formula: FeOOH, phase: s, charge: 0, mineral_name: lepidocrocite, obigt: {file: inorganic_cr, name: lepidocrocite, state: cr}}
+  - {id: "Fe2O3(hematite)", formula: Fe2O3, phase: s, charge: 0, mineral_name: hematite, derive: {db: PHREEQC_ThermoddemV1.10_15Dec2020.dat, phase: Hematite}}
+  - {id: "Fe2O3(maghemite)", formula: Fe2O3, phase: s, charge: 0, mineral_name: maghemite, obigt: {file: inorganic_cr, name: maghemite, state: cr}}
+  - {id: "Fe3O4(magnetite)", formula: Fe3O4, phase: s, charge: 0, mineral_name: magnetite, derive: {db: PHREEQC_ThermoddemV1.10_15Dec2020.dat, phase: Magnetite}}
+  - {id: "Fe(OH)3(ferrihydrite-2L)", formula: Fe(OH)3, phase: s, charge: 0, mineral_name: 2-line ferrihydrite, form: amorphous, derive: {db: PHREEQC_ThermoddemV1.10_15Dec2020.dat, phase: Ferrihydrite(2L)}}
+  # --- As
+  - {id: "As(cr)", formula: As, phase: s, charge: 0, element: true}
+  - {id: "As(OH)3(aq)", formula: As(OH)3, phase: aq, charge: 0, obigt: {file: inorganic_aq, name: "As(OH)3", state: aq}}
+  - {id: "H2AsO3-(aq)", formula: H2AsO3-, phase: aq, charge: -1, obigt: {file: inorganic_aq, name: "H2AsO3-", state: aq}}
+  - {id: "HAsO3-2(aq)", formula: HAsO3-2, phase: aq, charge: -2, obigt: {file: inorganic_aq, name: "HAsO3-2", state: aq}}
+  - {id: "AsO3-3(aq)", formula: AsO3-3, phase: aq, charge: -3, obigt: {file: inorganic_aq, name: "AsO3-3", state: aq}}
+  - {id: "AsO(OH)3(aq)", formula: AsO(OH)3, phase: aq, charge: 0, obigt: {file: inorganic_aq, name: "AsO(OH)3", state: aq}}
+  - {id: "H2AsO4-(aq)", formula: H2AsO4-, phase: aq, charge: -1, obigt: {file: inorganic_aq, name: "H2AsO4-", state: aq}}
+  - {id: "HAsO4-2(aq)", formula: HAsO4-2, phase: aq, charge: -2, obigt: {file: inorganic_aq, name: "HAsO4-2", state: aq}}
+  - {id: "AsO4-3(aq)", formula: AsO4-3, phase: aq, charge: -3, obigt: {file: inorganic_aq, name: "AsO4-3", state: aq}}
+  - {id: "AsH3(aq)", formula: AsH3, phase: aq, charge: 0, obigt: {file: inorganic_aq, name: "AsH3", state: aq}}
+  - {id: "As2O3(arsenolite)", formula: As2O3, phase: s, charge: 0, mineral_name: arsenolite, obigt: {file: inorganic_cr, name: arsenolite, state: cr}}
+  - {id: "As2O3(claudetite)", formula: As2O3, phase: s, charge: 0, mineral_name: claudetite, obigt: {file: inorganic_cr, name: claudetite, state: cr}}
+  - {id: "As2O5(cr)", formula: As2O5, phase: s, charge: 0, obigt: {file: inorganic_cr, name: As2O5, state: cr}}
+  - {id: "FeAsO4:2H2O(scorodite)", formula: FeAsO4(H2O)2, phase: s, charge: 0, mineral_name: scorodite, obigt: {file: inorganic_cr, name: scorodite, state: cr}}
+  # --- Sb
+  - {id: "Sb(cr)", formula: Sb, phase: s, charge: 0, element: true}
+  - {id: "HSbO2(aq)", formula: HSbO2, phase: aq, charge: 0, obigt: {file: inorganic_aq, name: "HSbO2", state: aq}}
+  - {id: "SbO2-(aq)", formula: SbO2-, phase: aq, charge: -1, obigt: {file: inorganic_aq, name: "SbO2-", state: aq}}
+  - {id: "Sb(OH)3(aq)", formula: Sb(OH)3, phase: aq, charge: 0, sum: {"HSbO2(aq)": 1, "H2O(l)": 1}}
+  - {id: "Sb2O3(senarmontite)", formula: Sb2O3, phase: s, charge: 0, mineral_name: senarmontite, derive: {db: PHREEQC_ThermoddemV1.10_15Dec2020.dat, phase: Senarmontite}}
+  - {id: "Sb2O3(valentinite)", formula: Sb2O3, phase: s, charge: 0, mineral_name: valentinite, derive: {db: PHREEQC_ThermoddemV1.10_15Dec2020.dat, phase: Valentinite}}
+  - {id: "Sb(OH)6-(aq)", formula: Sb(OH)6-, phase: aq, charge: -1, missing: "Sb(V): only in minteq.v4.dat via a redox couple; not yet converted"}
+  - {id: "Sb2O5(cr)", formula: Sb2O5, phase: s, charge: 0, missing: "Sb(V): only in minteq.v4.dat / llnl.dat; not yet converted"}

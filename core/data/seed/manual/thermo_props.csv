@@ -1,0 +1,5 @@
+species_id,property,value,unit,T_K,std_state,uncertainty,source_id,location,status,verified_by,entered_by,note
+H2O(l),dHf,-285.830,kJ/mol,298.15,1 bar,0.040,CODATA1984,"NIST WebBook, water (C7732185), condensed phase thermochemistry: ΔfH°liquid, CODATA Review value",SOURCED,,Claude,"Read from https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2 on 2026-12-09"
+H2O(l),S,69.95,J/mol/K,298.15,1 bar,0.03,CODATA1984,"NIST WebBook, water (C7732185), condensed phase thermochemistry: S°liquid, CODATA Review value",SOURCED,,Claude,"Read from https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2 on 2026-12-09"
+H2(g),S,130.680,J/mol/K,298.15,1 bar,0.003,CODATA1984,"NIST WebBook, hydrogen (C1333740), gas phase thermochemistry: S°gas,1 bar, CODATA Review value",SOURCED,,Claude,"Read from https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1 on 2026-12-09"
+O2(g),S,205.152,J/mol/K,298.15,1 bar,0.005,CODATA1984,"NIST WebBook, oxygen (C7782447), gas phase thermochemistry: S°gas,1 bar, CODATA Review value",SOURCED,,Claude,"Read from https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447&Mask=1 on 2026-12-09"

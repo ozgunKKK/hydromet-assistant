@@ -17,3 +17,13 @@ databases:
     sha256: 7816c92eadd28f7e4703efa467a038a197748cd38f410d81aa7909fde1c8912f
   PHREEQC_ThermoddemV1.10_15Dec2020.dat:
     sha256: cfb1dbe03bc2744e622ee9544be628d051beda4f0de8a218afeddd62ad781aee
+external:
+  obigt/inorganic_aq.csv:
+    sha256: d30093265c0fb6da4e595300463ed5e75e9a03a00db1787e19044bda8005b15b
+    origin: CHNOSZ 2.3.0 (cran/CHNOSZ GitHub mirror)
+  obigt/inorganic_cr.csv:
+    sha256: 993e44229060f7f048ff61670bef4f825af8d9c1018ccf23ffa3c57248c6204f
+    origin: CHNOSZ 2.3.0 (cran/CHNOSZ GitHub mirror)
+  obigt/refs.csv:
+    sha256: 7010f4f1c604e89c2f0f344982d8745330b0b346424ca8881198966fb6cc386c
+    origin: CHNOSZ 2.3.0 (cran/CHNOSZ GitHub mirror)
