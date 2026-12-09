@@ -35,7 +35,10 @@ def get(name: str) -> ThermoEngine:
 def _register_builtin() -> None:
     from core.engines.phreeqc_engine import PhreeqcEngine
 
+    from core.engines.pourbaix_engine import PourbaixEngine
+
     register("phreeqc", PhreeqcEngine)
+    register("pourbaix", PourbaixEngine)
 
 
 _register_builtin()

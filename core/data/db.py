@@ -44,8 +44,8 @@ class NotAvailable(LookupError):
     """The requested value does not exist in the selected profile (e.g. unverified in v1-verified)."""
 
 
-def connect(path: Path | str = DEFAULT_DB) -> sqlite3.Connection:
-    con = sqlite3.connect(str(path))
+def connect(path: Path | str = DEFAULT_DB, check_same_thread: bool = True) -> sqlite3.Connection:
+    con = sqlite3.connect(str(path), check_same_thread=check_same_thread)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
     con.executescript(SCHEMA.read_text(encoding="utf-8"))
