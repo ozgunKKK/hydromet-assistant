@@ -85,19 +85,24 @@ class PhreeqcEngine:
 
     def speciate(self, totals: dict[str, float], pH: float, temp_C: float = 25.0, pe: float | None = None,
                  charge_balance: str | None = "S(6)", database: str | None = None,
-                 extra_lines: str = ""):
+                 extra_lines: str = "", redox: str | None = None):
         """Equilibrium speciation of one solution.
 
         totals: element (PHREEQC master names, e.g. 'Zn', 'Fe(2)', 'S(6)') -> mol/kgw
         pe: fixed pe; None keeps PHREEQC's default
-        charge_balance: element adjusted to charge balance (None = no adjustment)
+        redox: couple that defines pe for distributing total elements, e.g. 'Fe(2)/Fe(3)'; its Eh is reported
+               in Speciation.redox_couples
+        charge_balance: element adjusted to charge balance, 'pH' to adjust pH (None = no adjustment)
         Returns core.engines.phreeqc_output.Speciation.
         """
         from core.engines.phreeqc_output import parse
 
-        lines = ["SOLUTION 1", f"    temp {temp_C}", f"    pH {pH}", "    units mol/kgw"]
+        lines = ["SOLUTION 1", f"    temp {temp_C}",
+                 f"    pH {pH}" + (" charge" if charge_balance == "pH" else ""), "    units mol/kgw"]
         if pe is not None:
             lines.append(f"    pe {pe}")
+        if redox:
+            lines.append(f"    redox {redox}")
         for el, c in totals.items():
             lines.append(f"    {el} {c:.10g}" + (" charge" if el == charge_balance else ""))
         lines += [extra_lines, "END"]

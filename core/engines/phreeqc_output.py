@@ -25,6 +25,7 @@ class Speciation:
     totals: dict[str, float] = field(default_factory=dict)        # group header -> total molality
     species: list[SpeciesRow] = field(default_factory=list)
     saturation: dict[str, tuple[float, str]] = field(default_factory=dict)   # phase -> (SI, formula)
+    redox_couples: dict[str, tuple[float, float]] = field(default_factory=dict)  # 'Fe(2)/Fe(3)' -> (pe, Eh V)
 
     def species_in(self, group_prefix: str) -> list[SpeciesRow]:
         """Rows listed under an element header, e.g. 'Cu' matches 'Cu(1)' and 'Cu(2)'."""
@@ -100,6 +101,13 @@ def parse(text: str) -> Speciation:
         if len(parts) >= 6:
             try:
                 out.species.append(SpeciesRow(parts[0], float(parts[1]), float(parts[2]), float(parts[5]), group))
+            except ValueError:
+                continue
+    for line in _section(text, "Redox couples").splitlines()[1:]:
+        parts = line.split()
+        if len(parts) == 3 and "/" in parts[0]:
+            try:
+                out.redox_couples[parts[0]] = (float(parts[1]), float(parts[2]))
             except ValueError:
                 continue
     sat = _section(text, "Saturation indices")
